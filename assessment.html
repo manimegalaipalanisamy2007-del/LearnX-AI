@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnX AI - Skills Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>LearnX AI</h2>
+</header>
+
+<section id="home">
+
+    <h1>Skills Assessment</h1>
+
+    <p>Select the skills you already know.</p>
+
+    <form id="skillForm">
+
+        <div class="feature">
+            <h3>Programming Skills</h3>
+
+            <label><input type="checkbox" value="Python"> Python</label><br><br>
+
+            <label><input type="checkbox" value="Java"> Java</label><br><br>
+
+            <label><input type="checkbox" value="C++"> C++</label>
+        </div>
+
+        <div class="feature">
+            <h3>Web Development</h3>
+
+            <label><input type="checkbox" value="HTML"> HTML</label><br><br>
+
+            <label><input type="checkbox" value="CSS"> CSS</label><br><br>
+
+            <label><input type="checkbox" value="JavaScript"> JavaScript</label>
+        </div>
+
+        <div class="feature">
+            <h3>Data Skills</h3>
+
+            <label><input type="checkbox" value="SQL"> SQL</label><br><br>
+
+            <label><input type="checkbox" value="Machine Learning"> Machine Learning</label><br><br>
+
+            <label><input type="checkbox" value="Data Analysis"> Data Analysis</label>
+        </div>
+
+        <button type="submit">Submit Assessment</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</section>
+
+<script>
+document.getElementById("skillForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let skills = [];
+
+    document.querySelectorAll(
+        'input[type="checkbox"]:checked'
+    ).forEach(function(item) {
+        skills.push(item.value);
+    });
+
+    document.getElementById("result").innerHTML =
+        "<h2>Your Skills</h2><p>" +
+        (skills.length ? skills.join(", ") : "No skills selected") +
+        "</p>";
+
+});
+</script>
+
+</body>
+</html>

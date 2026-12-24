@@ -1,0 +1,68 @@
+<!DOCTYPE html><html>
+<head>
+    <title>LearnX AI Chat Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial;
+            background: #0b1020;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 { color: cyan; }
+        #chatbox {
+            background: #151c35;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 250px;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        input {
+            padding: 12px;
+            width: 65%;
+            border-radius: 6px;
+            border: none;
+        }
+        button {
+            padding: 12px;
+            background: cyan;
+            border: none;
+            border-radius: 6px;
+        }
+        p { line-height: 1.5; }
+    </style>
+</head>
+<body><h1>LearnX AI Assistant</h1>
+<p>Ask your learning and career questions!</p><div id="chatbox">
+    <p><b>LearnX:</b> Welcome! How can I help you?</p>
+</div><input type="text" id="message" placeholder="Type your question">
+<button onclick="sendMessage()">Send</button><script>
+function sendMessage() {
+    let input = document.getElementById("message");
+    let question = input.value.toLowerCase();
+
+    if (question.trim() === "") return;
+
+    let box = document.getElementById("chatbox");
+
+    box.innerHTML += "<p><b>You:</b> " + input.value + "</p>";
+
+    let answer = "Please ask about Python, Web Development or careers.";
+
+    if (question.includes("python")) {
+        answer = "Python is a beginner-friendly programming language. Start with variables, loops and functions.";
+    } else if (question.includes("career")) {
+        answer = "You can explore careers like Python Developer, Web Developer and Data Analyst.";
+    } else if (question.includes("html")) {
+        answer = "HTML is used to create the structure of web pages.";
+    } else if (question.includes("machine learning")) {
+        answer = "Machine Learning helps computers learn patterns from data.";
+    }
+
+    box.innerHTML += "<p><b>LearnX:</b> " + answer + "</p>";
+    input.value = "";
+}
+</script></body>
+</html>

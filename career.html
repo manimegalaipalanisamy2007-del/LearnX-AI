@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnX AI - Career Recommendation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>LearnX AI</h2>
+</header>
+
+<section id="home">
+
+    <h1>Career Recommendation</h1>
+
+    <p>Select your skills to discover suitable career paths.</p>
+
+    <div class="feature">
+
+        <label><input type="checkbox" value="Python"> Python</label><br><br>
+
+        <label><input type="checkbox" value="Java"> Java</label><br><br>
+
+        <label><input type="checkbox" value="HTML"> HTML</label><br><br>
+
+        <label><input type="checkbox" value="CSS"> CSS</label><br><br>
+
+        <label><input type="checkbox" value="JavaScript"> JavaScript</label><br><br>
+
+        <label><input type="checkbox" value="SQL"> SQL</label><br><br>
+
+        <label><input type="checkbox" value="Machine Learning"> Machine Learning</label><br><br>
+
+        <label><input type="checkbox" value="Data Analysis"> Data Analysis</label><br><br>
+
+        <button onclick="recommendCareer()">Find My Career</button>
+
+    </div>
+
+    <div id="result" class="feature"></div>
+
+</section>
+
+<script>
+
+function recommendCareer() {
+
+    let skills = [];
+
+    document.querySelectorAll(
+        'input[type="checkbox"]:checked'
+    ).forEach(item => {
+        skills.push(item.value);
+    });
+
+    let careers = [];
+
+    if (skills.includes("Python")) {
+        careers.push("Python Developer");
+    }
+
+    if (skills.includes("HTML") &&
+        skills.includes("CSS")) {
+        careers.push("Web Developer");
+    }
+
+    if (skills.includes("Python") &&
+        skills.includes("SQL")) {
+        careers.push("Data Analyst");
+    }
+
+    if (skills.includes("Python") &&
+        skills.includes("Machine Learning")) {
+        careers.push("AI / ML Engineer");
+    }
+
+    if (skills.includes("Java")) {
+        careers.push("Java Developer");
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h2>Recommended Careers</h2>
+        <p>${careers.length ? careers.join("<br>") : "Select more skills to get recommendations."}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>

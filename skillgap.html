@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnX AI - Skill Gap Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>LearnX AI</h2>
+</header>
+
+<section id="home">
+
+    <h1>AI Skill Gap Detection</h1>
+
+    <p>Discover the skills you need to improve for your career.</p>
+
+    <div class="feature">
+
+        <h3>Select Your Career Goal</h3>
+
+        <select id="career">
+            <option value="Python Developer">Python Developer</option>
+            <option value="Web Developer">Web Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="AI Engineer">AI Engineer</option>
+        </select>
+
+        <br><br>
+
+        <h3>Select Your Current Skills</h3>
+
+        <label><input type="checkbox" value="Python"> Python</label><br><br>
+
+        <label><input type="checkbox" value="HTML"> HTML</label><br><br>
+
+        <label><input type="checkbox" value="CSS"> CSS</label><br><br>
+
+        <label><input type="checkbox" value="JavaScript"> JavaScript</label><br><br>
+
+        <label><input type="checkbox" value="SQL"> SQL</label><br><br>
+
+        <label><input type="checkbox" value="Machine Learning"> Machine Learning</label><br><br>
+
+        <label><input type="checkbox" value="Data Analysis"> Data Analysis</label><br><br>
+
+        <button onclick="detectGap()">Analyze My Skills</button>
+
+    </div>
+
+    <div id="result" class="feature"></div>
+
+</section>
+
+<script>
+
+const careerSkills = {
+    "Python Developer": ["Python", "SQL", "Data Analysis"],
+    "Web Developer": ["HTML", "CSS", "JavaScript"],
+    "Data Analyst": ["Python", "SQL", "Data Analysis"],
+    "AI Engineer": ["Python", "Machine Learning", "Data Analysis"]
+};
+
+function detectGap() {
+
+    let career = document.getElementById("career").value;
+
+    let selected = [];
+
+    document.querySelectorAll(
+        'input[type="checkbox"]:checked'
+    ).forEach(item => {
+        selected.push(item.value);
+    });
+
+    let required = careerSkills[career];
+
+    let missing = required.filter(
+        skill => !selected.includes(skill)
+    );
+
+    let result = document.getElementById("result");
+
+    result.innerHTML = `
+        <h2>Skill Gap Analysis</h2>
+        <h3>Career Goal: ${career}</h3>
+        <p><b>Available Skills:</b>
+        ${selected.join(", ") || "None selected"}</p>
+
+        <h3>Skills To Improve:</h3>
+        <p>${missing.join(", ") || "You have selected all required skills!"}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>

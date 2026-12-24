@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnX AI - Courses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>LearnX AI</h2>
+</header>
+
+<section id="home">
+
+    <h1>Course Recommendation</h1>
+
+    <p>Choose a skill to find recommended courses.</p>
+
+    <div class="feature">
+
+        <select id="skill">
+            <option value="">Select Your Skill</option>
+            <option value="Python">Python</option>
+            <option value="Web Development">Web Development</option>
+            <option value="SQL">SQL</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="Data Analysis">Data Analysis</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="findCourses()">
+            Find Courses
+        </button>
+
+    </div>
+
+    <div id="result" class="feature"></div>
+
+</section>
+
+<script>
+
+const courseData = {
+
+    "Python": [
+        "Python for Beginners",
+        "Advanced Python Programming",
+        "Python Projects"
+    ],
+
+    "Web Development": [
+        "HTML and CSS Fundamentals",
+        "JavaScript for Beginners",
+        "Full Stack Web Development"
+    ],
+
+    "SQL": [
+        "SQL Fundamentals",
+        "Database Management",
+        "Advanced SQL"
+    ],
+
+    "Machine Learning": [
+        "Machine Learning Basics",
+        "Supervised Learning",
+        "Deep Learning Fundamentals"
+    ],
+
+    "Data Analysis": [
+        "Excel for Data Analysis",
+        "Python for Data Analysis",
+        "Data Visualization"
+    ]
+
+};
+
+function findCourses() {
+
+    let skill = document.getElementById("skill").value;
+
+    let result = document.getElementById("result");
+
+    if (!skill) {
+        result.innerHTML = "<p>Please select a skill.</p>";
+        return;
+    }
+
+    let courses = courseData[skill];
+
+    result.innerHTML = `
+        <h2>Recommended Courses</h2>
+        <h3>${skill}</h3>
+        <ul>
+            ${courses.map(course => `<li>${course}</li>`).join("")}
+        </ul>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
