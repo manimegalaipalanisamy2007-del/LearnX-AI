@@ -1,7 +1,11 @@
 from flask import Flask, request, jsonify
 from database import create_table, register_student, login_student
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
+
+create_table()
 
 create_table()
 
